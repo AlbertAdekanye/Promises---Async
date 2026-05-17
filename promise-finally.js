@@ -3,8 +3,8 @@ document.getElementById('fetchButton').addEventListener('click', () => {
   const contentElement = document.getElementById('content');
 
   // Show loading and hide content
-  loadingElement.style.display = 'block';
-  contentElement.style.display = 'none';
+  loadingElement.classList.remove('hidden');
+  contentElement.classList.add('hidden');
 
   // Make the API call to get posts
   fetch('https://jsonplaceholder.typicode.com/posts')
@@ -14,8 +14,10 @@ document.getElementById('fetchButton').addEventListener('click', () => {
       const renderedPosts = posts
         .map((post) => {
           return `
-            <h1>${post.title}</h1>
-            <p>${post.body}</p>
+            <div class="bg-blue-700 p-4 rounded-lg mb-4">
+              <h1 class="font-bold text-lg mb-2">${post.title}</h1>
+              <p class="text-white">${post.body}</p>
+            </div>
             `;
         })
         .join('');
@@ -25,11 +27,15 @@ document.getElementById('fetchButton').addEventListener('click', () => {
     })
     .catch((error) => {
       // Handle any errors
-      contentElement.innerHTML = `<p>Failed to load data</p>`;
+      contentElement.innerHTML = `
+        <p class="text-red-400 font-semibold">
+          Failed to load data
+        </p>  
+      `;
     })
     .finally(() => {
       // Hide loading and show content
-      loadingElement.style.display = 'none';
-      contentElement.style.display = 'block';
+      loadingElement.classList.add('hidden');
+      contentElement.classList.remove('hidden');
     });
 });
