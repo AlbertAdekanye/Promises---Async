@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-800 flex items-center justify-center px-6 min-h-screen">
+  <div class="flex flex-col w-full max-w-md gap-4">
+    <button 
+      class="bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700 focus:outline-none focus:shadow-outline" 
+      id="fetchButton"
+    >
+      Fetch Data
+    </button>
+  
+    <div class="hidden text-white font-medium" id="loading">Loading...</div>
+    <div id="content" class="hidden text-white mt-6"></div>
+
+  </div>
+
+  <script src="promise-finally.js"></script>
+</body>
+</html>
